@@ -57,3 +57,96 @@ examples:
   area-anel(5,3) is 50.24
   area-anel(2,1) is 9.42
 end
+
+# verifica se 'n' é 5, e retorna 'true' ou 'false'
+fun cinco(n :: Number) -> Boolean:
+  n == 5
+end
+
+# usuário entra com dois numeros de intervalo (il, ih) e verifica se 'n' é maior que 'il' e maior ou igual que 'ih'
+fun intervalo(il, ih, n :: Number) -> Boolean:
+  (n > il) and (n <= ih)
+end
+
+# dado um número, se ele for maior que 10, devolve o seu dobro, senão, devolve o seu triplo.
+fun dob-tri(n :: Number) -> Number:
+  # estrutura if else em pyret
+  if n <= 10:
+    n * 3
+  else:
+    n * 2
+  end
+end
+
+# usuário entra com um numero e programa retorna taxa de juros equivalente
+# nunca pode ter mais de um comando no if
+fun juros(n :: Number) -> Number:
+  if n <= 1000:
+    0.04
+  else if n <= 5000:
+    0.045
+  else:
+    0.5
+  end
+end
+
+# usuário entra com um numero e programa verifica o que responder
+fun quadrado(n :: Number) -> Number:
+  ask:
+    | (n == 1) then: n * 1
+    | (n == 2)  then: n * 2
+    | (n == 3) then: n * 3
+    | (n == 4) then: n * 4
+    | otherwise: 0
+  end
+end 
+
+
+
+# cria um tipo de dado, que nesse caso, pode ser representado de duas formas
+data PilhaCartas:
+  | vazia
+  | elo(prim-c, resto-p)
+end
+
+data Carta:
+  | carta(nome)
+end
+
+fun finita(p :: PilhaCartas) -> Boolean:
+ doc: "Dada uma pilha de cartas, verifica se ela tem um tamanho finito. "
+ cases (PilhaCartas) p:
+ # CASO1: se a pilha p for vazia, é finita:
+ | vazia => true
+      # CASO 2: se a pilha p tiver uma primeira carta prim-c seguida de uma lista resto-p, ela é finita se resto-p for finita:
+ | elo(prim-c,resto-p) => finita(resto-p)
+ end
+end
+
+p1 = vazia
+p2 = elo(carta("A"), vazia)
+p3 = elo(carta("A"), elo(carta("K"), vazia))
+
+
+
+
+fun contem-7(nl :: NumList) -> Boolean:
+  doc: "Dada uma lista de números, retorna true se ela contém o número 7, e false, caso contrário."
+  cases (NumList) nl:
+      # Se a lista for vazia, ela não contém o número 7
+    | nl-empty => false
+      # Se a lista não for vazia:
+    | nl-link(first, rest) =>
+      # Se o primeiro número da lista for 7, então a retorna true
+      if first == 7:
+        true
+        # Se não, verificar se o resto da lista contém o número 7
+      else:
+        contem-7(rest)
+      end
+  end
+where:
+ contem-7(nl-empty) is false
+ contem-7(nl-link(1, nl-link(2, nl-link(3, nl-empty)))) is false
+ contem-7(nl-link(1, nl-link(7, nl-empty))) is true
+end
