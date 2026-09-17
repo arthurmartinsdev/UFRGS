@@ -127,26 +127,37 @@ p1 = vazia
 p2 = elo(carta("A"), vazia)
 p3 = elo(carta("A"), elo(carta("K"), vazia))
 
+#===================================================================================#
+#------------------------- DEFINIÇÃO DE LISTA COM RECURSÃO -------------------------#
+#===================================================================================#
 
+# define o tipo e as opções que pode ser, ou pode entrar como empty, ou como link, se for link vai entrar duas variaveis 'firts' e 'rest', ambas serão listas do mesmo tipo da prórpia defiição
+data NumList:
+  | nl-empty
+  | n(first, rest :: NumList)
+end
 
-
-fun contem-7(nl :: NumList) -> Boolean:
+fun contem7(nl :: NumList) -> Boolean:
   doc: "Dada uma lista de números, retorna true se ela contém o número 7, e false, caso contrário."
   cases (NumList) nl:
-      # Se a lista for vazia, ela não contém o número 7
+      # caso mais simples, sempre sera o ultimo elemento da lista, marcando que não há mais números
     | nl-empty => false
-      # Se a lista não for vazia:
-    | nl-link(first, rest) =>
+      # caso haver mais numeros, deve entrar duas variaveis 'fist' e 'rest':
+    | n(first, rest) =>
       # Se o primeiro número da lista for 7, então a retorna true
-      if first == 7:
+      if first == 7: # se o prieiro for 7, retorna true, mostrando que há 7 na lista
         true
-        # Se não, verificar se o resto da lista contém o número 7
+        # se não há 7 no primeiro elemento, submeter o resto nomeado como 'rest' a propria função, assim sera repetida ate encontrar o 7, ou ate encontrar o empty
       else:
-        contem-7(rest)
+        contem7(rest)
       end
   end
 where:
- contem-7(nl-empty) is false
- contem-7(nl-link(1, nl-link(2, nl-link(3, nl-empty)))) is false
- contem-7(nl-link(1, nl-link(7, nl-empty))) is true
+ contem7(nl-empty) is false
+  contem7(n(1, n(2, n(3, nl-empty)))) is false
+  contem7(n(1, n(7, nl-empty))) is true
 end
+
+#===================================================================================#
+#---------------------------- FIM DE LISTA COM RECURSÃO ----------------------------#
+#===================================================================================#
