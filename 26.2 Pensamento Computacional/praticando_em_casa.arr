@@ -123,8 +123,8 @@ fun finita(p :: PilhaCartas) -> Boolean:
  end
 end
 
-p1 = vazia
-p2 = elo(carta("A"), vazia)
+p1a = vazia
+p2a = elo(carta("A"), vazia)
 p3 = elo(carta("A"), elo(carta("K"), vazia))
 
 #===================================================================================#
@@ -161,3 +161,86 @@ end
 #===================================================================================#
 #---------------------------- FIM DE LISTA COM RECURSÃO ----------------------------#
 #===================================================================================#
+
+
+#===================================================================================#
+#------------------------------------ ESTRUTURAS -----------------------------------#
+#===================================================================================#
+data Ponto:
+    ponto2d(
+      coord-x :: Number,
+      coord-y :: Number)
+end
+
+fun distancia-origem(p :: Ponto) -> Number:
+  doc: "Calcula a distancia do ponto p ate a origem"
+  sqrt(sqr(p.coord-x) + sqr(p.coord-y))
+where:
+  distancia-origem(ponto2d(2,0)) is 2
+  distancia-origem(ponto2d(3,4)) is 5
+end
+
+fun distancia-pontos(p1 :: Ponto, p2 :: Ponto) -> Number:
+  doc:"calcula a distancia entre dois pontos"
+  sqrt(sqr(p2.coord-x - p1.coord-x) + sqr(p2.coord-y - p1.coord-y))
+where:
+  distancia-pontos(ponto2d(0,0), ponto2d(3,4)) is 5
+end
+
+#EXERCICIO 2 
+
+data Carro:
+    carro(
+      modelo :: String,
+      marca :: String,
+      ano :: Number,
+      cor :: String,
+      km :: Number)
+end
+
+fun menor2013(c :: Carro) -> Boolean:
+  doc:"verifica se o carro é menor que 2013, se sim retorna true"
+  c.ano < 2013
+end
+
+fun soma-km(c :: Carro) -> Carro:
+  carro(
+    c.modelo,
+    c.marca,
+    c.ano,
+    c.cor,
+    c.km + 1000)
+end
+
+fun aumenta-km(c :: Carro) -> Carro:
+  doc:"dado um carro, se for menor de 2013 soma 1.000km"
+  ask:
+    | menor2013(c) then: soma-km(c)
+    | otherwise: c
+  end
+where:
+  aumenta-km(carro("corsa", "chevrolet", 2011, "azul", 5000)) is carro("corsa", "chevrolet", 2011, "azul", 6000)
+
+end
+
+
+#EXERCICIO 3
+data quantidadeVencimento:
+  | quant(n :: Number)
+  | venc-perecivel(mes :: Number, prox :: Number, Seg :: Number)
+end
+
+data Produto
+    produto(
+      nome :: String,
+      cod :: Number,
+      preco:: Number,
+      quant :: quantidadeVencimento
+    )
+end
+
+fun valorEstoque (prod :: Produto) -> Number::
+| prod.
+
+    
+  
