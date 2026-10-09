@@ -1,0 +1,60 @@
+
+
+#===================================================================================#
+#------------------------------------ ESTRUTURAS -----------------------------------#
+#===================================================================================#
+p1 = produto("Arroz", 1, 10, quant(5))
+
+#EXERCICIO 3
+data quantidadeVencimento:
+  | quant(n :: Number)
+  | venc-perecivel(mes :: Number, prox :: Number, seg :: Number)
+end
+
+data Produto:
+    produto(
+      nome :: String,
+      cod :: Number,
+      preco:: Number,
+      quant :: quantidadeVencimento
+    )
+end
+
+fun valor-estoque(p :: Produto) -> Number:
+  cases (Produto) p:
+    | produtp(nome, cod, preco, quant) => 
+      cases(quantidadeVencimento) quant:
+        | quant(n) => preco * n
+        | venc-perecivel(mes, prox, seg) => preco * (prox + seg)
+      end
+ end
+end
+
+
+#===================================================================================#
+#---------------------------- FUNÇÕES DE ALTA ORDEM --------------------------------#
+#===================================================================================#
+
+
+data Carta:
+    carta(
+      naipe :: String,
+      valor :: Number)
+end
+
+data PilhaDeCartas:
+  | vazia
+  | elo(first :: Carta, rest :: PilhaDeCartas)
+end
+
+fun filtrar(p :: PilhaDeCartas, criterio :: (Carta -> Boolean)) -> PilhaDeCartas:
+  cases (PilhaDeCartas) p:
+    | vazia => vazia
+    | elo(f, r) => 
+      ask:
+        | criterio(f) then: elo(f, filtrar(r, criterio))
+        | otherwise: filtrar(r, criterio)
+      end
+  end
+end
+
