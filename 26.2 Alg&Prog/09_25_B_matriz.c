@@ -1,82 +1,140 @@
 #include <stdio.h>
-#include <time.h>
-#include <stdlib.h>
 
-#define MIN 0
-#define MAX 255
+void exibirMenu();
+void depositar();
+void sacar();
+void consultarSaldo();
+void extrato();
+void exibirExtrato();
+
+float saldo = 0, ext[10][2];
+int op, tr = 0;
 
 int main(){
-    int cinza[4][4], matriz[4][4][3], r, x, y, z, brilho, mBril = 0, mX, mY, xa, ya;
-    float R = 0, G = 0, B = 0, mR, mG, mB, eCinza, eBrilho;
-
-    srand(time(NULL));
-
-    //gerar a matriz aleatoria
-    printf("Imagem colorida (4x4): \n");
-    for (x = 0; x < 4; x++){
-        for(y = 0; y < 4; y++){
-            for(z = 0; z < 3; z++){
-                matriz[x][y][z] = MIN + (rand() % (MAX - MIN + 1));
-            }
-            brilho = 0;
-            for(z = 0; z < 3; z++){
-                brilho = brilho + matriz[x][y][z];
-                
-            }
-            if(brilho > mBril){
-                mBril = brilho;
-                mX = x;
-                mY = y;
-            }
-            eBrilho = brilho;
-            eCinza = eBrilho / 3;
-            for(xa = 0; xa < 4; xa++){
-                for(ya = 0; ya < 4; ya++){
-                    cinza[xa][ya] = eCinza;
-                }
-            }
-            printf("(%d,%d,%d) ", matriz[x][y][0], matriz[x][y][1], matriz[x][y][2]);
-        } 
-        printf("\n");
-    }
-
-
-    // media dos canais
-    for (z = 0; z < 3; z++){
-        for(x = 0; x < 4; x++){
-            for(y = 0; y < 3; y++){
-                if (z == 0){
-                    R = R + matriz[x][y][z];
-                }else{
-                    if (z == 1){
-                        G = G + matriz[x][y][z];
-                    }else{
-                        B = B + matriz[x][y][z];
-                    }
-                }
-            } 
+    do{
+        exibirMenu();
+        switch(op){
+            case 0:
+                printf("encerrando...");
+                break;
+            case 1: 
+                depositar();
+                break;
+            case 2:
+                sacar();
+                break;
+            case 3:
+                consultarSaldo();
+                break;
+            case 4:
+                extrato();
+            default:
+                printf("opção invalida");
+            break;
         }
-    }
-
-    mR = R / 16;
-    mG = G / 16;
-    mB = B / 16;
-
-    printf("\nMédia dos canais: \n");
-    printf("R: %.2f \n", mR);
-    printf("G: %.2f \n", mG);
-    printf("B: %.2f \n", mB);
-
-    //ṕixel mais brilhante
-    printf("\nPixel mais brilante: posição (%d, %d), intensidade = %d \n", mX, mY, mBril);
-
-    printf("\nmagem em escala de cinza: \n");
-    for(x = 0; x < 4; x++){
-        for(y = 0; y < 4; y++){
-            printf("%d ", cinza[x][y]);
-        }
-        printf("\n");
-    }
+    }while(op != 0);
 
     return 0;
+}
+
+void exibirMenu(){
+    printf("\n1-Depositar \n2-Sacar \n3-Saldo \n4-Extrato \n0-Sair \nopção: ");
+    scanf("%d", &op);
+}
+
+void depositar(){
+    float n;    
+    int a, b, c;
+    printf("Valor do depósito: R$");
+    scanf("%f", &n);
+    if(n <= 0){
+        printf("valor invalido \n");
+        return;
+    }
+    saldo = saldo + n;
+    printf("Deposito realizado! \n");
+    if(tr < 11){
+        ext[tr][0] = op;
+        ext[tr][1] = n;
+    }else{
+        for(a = 0; a < 10; a++){
+            b = a + 1;
+            ext[a][0] = ext[b][0];
+            ext[a][1] = ext[b][1];
+        }
+        ext[10][0] = op;
+        ext[10][1] = n;
+    }
+    tr++;
+}
+
+void sacar(){  
+    float n;
+    int a, b;
+    printf("Valor do saque: R$");
+    scanf("%f", &n);
+    if(n <= 0){
+        printf("valor invalido \n");
+        return;
+    }
+    if(n > saldo){
+        printf("saldo insuficinete \n");
+        return;
+    }
+    saldo = saldo - n;
+    printf("Saque realizado!\n");
+
+    if(tr < 10){
+        ext[tr][0] = op;
+        ext[tr][1] = n;
+    }else{
+        for(a = 0; a < 10; a++){
+            b = a + 1;
+            ext[a][0] = ext[b][0];
+            ext[a][1] = ext[b][1];
+        }
+        ext[10][0] = op;
+        ext[10][1] = n;
+    }
+    tr++;
+}
+
+void consultarSaldo(){
+    printf("Saldo atual: R$ %.2f \n", saldo);
+}
+
+void extrato(){
+    int a;
+    printf("\nNumero de transições: %d \n", tr);
+    if(tr == 1){
+        printf("Seu extrato referente a ultima transição: \n");
+        a = 0;
+        exibirExtrato(a);
+    }else{
+        if(tr < 10){
+            printf("Seu extrato referente as últimas %d transações: \n", tr);
+            for(a = 0; a < tr; a++){
+                exibirExtrato(a);
+            }
+        }else{
+            if(tr == 0){
+                printf("Não houve transações.");
+                return;
+            }else{
+                printf("Seu extrato referente as últimas 10 transações: \n");
+                for(a = 0; a < 10; a++){
+                    exibirExtrato(a);
+                }
+            }
+        }
+    }
+}
+
+void exibirExtrato(int a){
+    if(ext[a][0] == 1){
+        printf("Depósito no valor de R$: %.2f \n", ext[a][1]);
+    }else{
+        printf("Saque no valor de R$: %.2f \n", ext[a][1]);
+    }
+    
 }
