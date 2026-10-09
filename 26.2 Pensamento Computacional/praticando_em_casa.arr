@@ -91,7 +91,7 @@ fun juros(n :: Number) -> Number:
 end
 
 # usuário entra com um numero e programa verifica o que responder
-fun quadrado(n :: Number) -> Number:
+#fun quadrado(n :: Number) -> Number:
   ask:
     | (n == 1) then: n * 1
     | (n == 2)  then: n * 2
@@ -118,14 +118,14 @@ fun finita(p :: PilhaCartas) -> Boolean:
  cases (PilhaCartas) p:
  # CASO1: se a pilha p for vazia, é finita:
  | vazia => true
-      # CASO 2: se a pilha p tiver uma primeira carta prim-c seguida de uma lista resto-p, ela é finita se resto-p for finita:
+      # CASO 2: se a pilha p tiver uma primeira carta prim-c seguida de uma lista resto-p, ela é finita se  resto-p for finita:
  | elo(prim-c,resto-p) => finita(resto-p)
  end
 end
 
 p1a = vazia
 p2a = elo(carta("A"), vazia)
-p3 = elo(carta("A"), elo(carta("K"), vazia))
+3 = elo(carta("A"), elo(carta("K"), vazia))
 
 #===================================================================================#
 #------------------------- DEFINIÇÃO DE LISTA COM RECURSÃO -------------------------#
@@ -223,24 +223,3 @@ where:
 
 end
 
-
-#EXERCICIO 3
-data quantidadeVencimento:
-  | quant(n :: Number)
-  | venc-perecivel(mes :: Number, prox :: Number, Seg :: Number)
-end
-
-data Produto
-    produto(
-      nome :: String,
-      cod :: Number,
-      preco:: Number,
-      quant :: quantidadeVencimento
-    )
-end
-
-fun valorEstoque (prod :: Produto) -> Number::
-| prod.
-
-    
-  
