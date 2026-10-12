@@ -48,6 +48,7 @@ data PilhaDeCartas:
 end
 
 fun filtrar(p :: PilhaDeCartas, criterio :: (Carta -> Boolean)) -> PilhaDeCartas:
+  doc: "Dada uma pilha de cartas e uma função criterio, devolve uma nova pilha contendo apenas as cartas que satisfazem o criterio, mantendo a ordem original."
   cases (PilhaDeCartas) p:
     | vazia => vazia
     | elo(f, r) => 
@@ -56,5 +57,8 @@ fun filtrar(p :: PilhaDeCartas, criterio :: (Carta -> Boolean)) -> PilhaDeCartas
         | otherwise: filtrar(r, criterio)
       end
   end
+  where:
+    filtrar(vazia, lam(c): c.naipe == "ouros" end) is vazia
+    filtrar(elo(carta("ouros", 5), elo(carta("copas", 7), vazia)), lam(c): c.naipe == "ouros" end) is elo(carta("ouros", 5), vazia)
 end
 
