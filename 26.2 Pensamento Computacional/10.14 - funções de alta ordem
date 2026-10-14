@@ -1,0 +1,115 @@
+
+#DEFINIÇÃO DO TIPO LISTA
+data Lista:
+  | vazia
+  | elo(first :: Number, resto :: Lista)
+end
+    
+#CONSTANTE DO TIPO LISTA PARA TESTE
+L1 = elo(3, elo(5, elo(7, vazia)))
+L2 = elo(1, elo(9, elo(3, vazia)))
+
+#=====================  FUN  FILTER  ==========================#
+
+#FUNÇÃO COM FILTRO FIXO
+fun fil-menor(l :: Lista, n :: Number) -> Lista:
+  doc:"dado uma lista de numeros e um numero, retornar os elementos da lista de numeros que forem menores que o numero dado"
+  cases (Lista) l:
+    |vazia => vazia
+    |elo(first, resto) =>
+      if n > first:
+        elo(first, fil-menor(resto, n))
+      else:
+        fil-menor(resto, n)
+      end
+  end
+where:
+  fil-menor(L1, 6) is elo(3, elo(5, vazia))
+end
+
+#FILTER -> FILTRA CADA ELEMENTO DA LISTA QUE SATISFAZ A FUNÇÃO DE CRITERIO
+
+#FUNÇÃO PARA USAR NA FUNÇÃO COM FILTRO DE FUNÇÃO
+fun maior-n(p :: Number, s :: Number) -> Boolean:
+  doc:"dado dois numeros se forem iguais retorna true"
+  p > s
+where:
+  maior-n(12, 10) is true
+  maior-n(5, 6) is false
+end
+
+fun menor-n(p :: Number, s :: Number) -> Boolean:
+  doc:"dado dois numeros se forem iguais retorna true"
+  p < s
+where:
+  menor-n(12, 10) is false
+  menor-n(5, 6) is true
+end
+
+#FUNÇÃO COM FILTRO DE OUTRA FUNÇÃO
+fun fil-fun(l :: Lista, n :: (Number -> Boolean)) -> Lista:
+  doc:"dado uma lista de numero e uma função que (dado um numero retorna um booleano), é retornado os elementos que retornam true na função dada"
+  cases (Lista) l:
+    |vazia => vazia
+    |elo(first, resto) =>
+      if n(first):
+        elo(first, fil-fun(resto, n))
+      else:
+        fil-fun(resto, n)
+      end
+  end
+where:
+  fil-fun(L1, lam(p): maior-n(p, 6) end) is elo(7, vazia)
+  fil-fun(L1, lam(p): menor-n(p, 6) end) is elo(3, elo(5, vazia))
+end
+
+
+#=====================  FUN  MAP  ==========================#
+# MAP -> APLICA A TODOS OS ELEMENTOS DE UMA LISTA UMA DETERMINADA FUNÇÃO
+
+#FUNÇÃO PARA USAR NO MAP
+fun dobra(n :: Number) -> Number:
+  doc:"dado um numero, é retornado o dobro dele"
+  n * 2
+where:
+  dobra(3) is 6
+  dobra(5) is 10
+end
+
+fun triplica(n :: Number) -> Number:
+  doc:"dado um numero, é retornado o dobro dele"
+  n * 3
+where:
+  triplica(7) is 21
+  triplica(5) is 15
+end
+
+fun map-fun(l :: Lista, f :: (Number -> Any)) -> Lista:
+  doc:"dado uma lista e uma função(que recebe um numero e torna qualquer coisa, a cada elemento da lista é executado a função"
+  cases (Lista) l:
+    |vazia => vazia
+    |elo(first, resto) => elo(f(first), map-fun(resto, f))
+  end
+where:
+  map-fun(L1, lam(n): dobra(n) end) is elo(6, elo(10, elo(14, vazia))) 
+  map-fun(L2, lam(n): triplica(n) end) is elo(3, elo(27, elo(9, vazia))) 
+end
+
+#=====================  FUN  FOLD  ==========================#
+fun soma(p :: Number, s :: Number) -> Number:
+  doc:"dado dos numeros, é retornado a soma deles"
+  p + s
+where:
+  soma(2,3) is 5
+  soma(1,6) is 7
+end
+
+# T é um tipo que ainda esta indefinido
+fun fold-fun<T>(f :: (T, T -> T), acc :: T, l :: Lista) -> T:
+  doc:"dado uma função que tem duas entradas e uma saida, um acumulador e uma lista, é aplicado a cada elemento da lista a função f e somado no estado inicial do acumulador"
+  cases (Lista) l:
+    | vazia => acc
+    | elo(first, resto) => fold-fun(f, (acc, first), resto)
+  end
+where:
+end
