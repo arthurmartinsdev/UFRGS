@@ -4,7 +4,7 @@ data Lista:
   | vazia
   | elo(first :: Number, resto :: Lista)
 end
-    
+
 #CONSTANTE DO TIPO LISTA PARA TESTE
 L1 = elo(3, elo(5, elo(7, vazia)))
 L2 = elo(1, elo(9, elo(3, vazia)))
@@ -96,6 +96,8 @@ where:
 end
 
 #=====================  FUN  FOLD  ==========================#
+#JUNTA TODOS OS ELEMENTOS 
+
 fun soma(p :: Number, s :: Number) -> Number:
   doc:"dado dos numeros, é retornado a soma deles"
   p + s
@@ -109,7 +111,8 @@ fun fold-fun<T>(f :: (T, T -> T), acc :: T, l :: Lista) -> T:
   doc:"dado uma função que tem duas entradas e uma saida, um acumulador e uma lista, é aplicado a cada elemento da lista a função f e somado no estado inicial do acumulador"
   cases (Lista) l:
     | vazia => acc
-    | elo(first, resto) => fold-fun(f, (acc, first), resto)
+    | elo(first, resto) => fold-fun(f, f(acc, first), resto)
   end
 where:
+  fold-fun(lam(p, s): soma(p,s) end, 0, L1) is 15
 end
