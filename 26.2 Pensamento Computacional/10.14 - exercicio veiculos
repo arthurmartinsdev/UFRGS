@@ -1,0 +1,67 @@
+# definição do tipo lista
+data Lista:
+  | vazia
+  | elo(first :: Veiculo, resto :: Lista)
+end
+
+#definição do tipo veiculo com duas variantes
+data Veiculo:
+  | carro(
+      nome :: String,
+      marca :: String,
+      ano :: Number,
+      cv :: Number)
+  |moto(
+      nome :: String,
+      marca :: String,
+      ano :: Number,
+      cilindradas :: String)
+end
+
+#veiculos e lista pre definida para testes
+C1 = carro("corsa", "chevrolet", 2011, 90)
+M1 = moto("mototo", "honda", 2015, "muitas")
+C2 = carro("bmw", "320i", 2020, 320)
+
+L1 = elo(C1, elo(M1, elo(C2, vazia)))
+
+# função que verifica se o veiculo é menor que 2013
+fun menor-2013(v :: Veiculo) -> Boolean:
+  doc:"dado um veiculo, retorna veradeiro se for menor de 2013"
+  cases (Veiculo) v:
+    | carro(nome, marca, ano, cv) => v.ano < 2013
+    | moto(nome, marca, ano, cilindrada) => v.ano < 2013
+  end
+where:
+  menor-2013(C1) is true
+  menor-2013(C2) is false
+end
+
+# função que verifica se é carro
+fun e-carro(v :: Veiculo) -> Boolean:
+  doc:"dado um veiculo, retorna verdadeiro se for carro"
+  cases (Veiculo) v:
+    |carro(nome, marca, ano, cv) => true
+    |moto(nome, marca, ano, cilindrada) => false
+  end
+where:
+  e-carro(C1) is true
+  e-carro(M1) is false
+end
+
+#função que aplica o filtro de função
+fun fil-veiculos(l :: Lista, n :: (Number -> Boolean)) -> Lista:
+  doc:"dado uma lista de veiculos e uma função que (dado um numero retorna um booleano), é retornado os elementos que retornam true na função dada"
+  cases (Lista) l:
+    |vazia => vazia
+    |elo(first, resto) =>
+      if n(first):
+        elo(first, fil-veiculos(resto, n))
+      else:
+        fil-veiculos(resto, n)
+      end
+  end
+where:
+  fil-veiculos(L1, lam(v): menor-2013(v) end) is elo(C1, vazia)
+  fil-veiculos(L1, lam(v): e-carro(v) end) is elo(C1, elo(C2, vazia))
+end
