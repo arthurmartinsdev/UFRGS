@@ -1,0 +1,73 @@
+#include <stdio.h>
+#include <string.h>
+#define TAM_NOME 30
+#define N_TIMES 4
+
+
+typedef struct{
+    char nome[TAM_NOME];
+    int vitorias, empates, derrotas;
+    int golsPro, golsContra, saldoGols;
+    int pontos;
+} TIME;
+
+void registraPartida(TIME *casa, TIME *visit, int golsCasa, int golsVisit);
+int pontos(TIME t); 
+void imprimeTime(TIME t);
+void salvaTabela(char nomeArq[], TIME v[], int n);
+int carregaTabela(char nomeArq[], TIME v[], int max);
+
+int main(){
+    int golsCasa, golsVisit, *casa, *visit;
+    TIME a = {"Pampa FC", 0, 0, 0, 0, 0, 0, 0};
+    TIME b = {"Estrela Azul", 0, 0, 0, 0, 0, 0, 0};
+    FILE *arquivo = fopen("tavela.bin", "wb");
+
+    printf("Placar: %s x %s: ", a.nome, b.nome);
+    scanf("%d %d", &golsCasa, &golsVisit);
+
+    registraPartida(&a, &b, golsCasa, golsVisit);
+
+    imprimeTime(a);
+    imprimeTime(b);
+}
+
+void registraPartida(TIME *casa, TIME *visit, int golsCasa, int golsVisit){
+    casa->golsPro = golsCasa;
+    casa->golsContra = golsVisit;
+    visit->golsPro = golsVisit;
+    visit->golsContra = golsCasa;
+
+    if(golsCasa > golsVisit){
+        casa->vitorias++;
+        visit->derrotas++;
+    }else{
+        if(golsVisit > golsCasa){
+            casa->derrotas++;
+            visit->vitorias++;
+        }else{
+            casa->empates++;
+            visit->empates++;
+        }
+    }
+}   
+
+int pontos(TIME t){
+    int pontos;
+    pontos = (t.vitorias * 3) + (t.empates * 1);
+    return pontos;
+}
+
+void imprimeTime(TIME t){
+    printf("%-15s | P:%2d | V:%d E:%d D:%d | GP:%2d GC:%2d SG:%3d\n",
+    t.nome, pontos(t), t.vitorias, t.empates, t.derrotas,
+    t.golsPro, t.golsContra, t.golsPro - t.golsContra);
+}
+
+void salvaTabela(char nomeArq[], TIME v[], int n){
+    fwrite (&varbuffer, numbytes, quant, point_arq);
+}
+
+int carregaTabela(char nomeArq[], TIME v[], int max){
+
+}
