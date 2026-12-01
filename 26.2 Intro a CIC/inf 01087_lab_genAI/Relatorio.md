@@ -53,4 +53,5 @@ Sim, respeitou todos os comandos
 Consegui entender grande parte, mas não teria o conhecimento de corrigir um possivel erro
 ### 4.
 Testando se o programa da certo
- 
+
+ chat: https://chatgpt.com/share/6b0ec1df-8028-83e8-b0ac-756b791914da
