@@ -1,15 +1,16 @@
 # Relatorio aula gen ai
 ## pt1
-text = ChatGPT, 01/12, versão gratuíta
+ChatGPT, 01/12, versão gratuíta
 
 ## pt2
-text = A primeira (sem muitas informações) apresentou uma resposta mais simples e didática, utilizando exemplos do cotidiano e de programação para facilitar a compreensão do conceito. Já a segunda (que foi especificada para estudantes de CIC) utiliza uma linguagem mais formal e técnica, aprofundando características e conceitos relacionados aos algoritmos, sendo mais adequada a o contexto acadêmico.
+A primeira (sem muitas informações) apresentou uma resposta mais simples e didática, utilizando exemplos do cotidiano e de programação para facilitar a compreensão do conceito. Já a segunda (que foi especificada para estudantes de CIC) utiliza uma linguagem mais formal e técnica, aprofundando características e conceitos relacionados aos algoritmos, sendo mais adequada a o contexto acadêmico.
 
 ## pt3
-text = prompt: crie um programa para calcular medias ponderadas
-codigo: #include <stdio.h>
-
-int main() {
+prompt: crie um programa para calcular medias ponderadas
+codigo: 
+    
+    #include <stdio.h>
+    int main() {
     float nota1, nota2, nota3;
     float peso1, peso2, peso3;
     float media;
@@ -40,9 +41,16 @@ int main() {
     return 0;
 }
 
-text = ele criou um programa em C, porque normalmente é a linguagem que eu peço a ajuda pra ele, da media ponderada de 3 valores, mas eu não tinha especificado o numero de valores que eu queria por.
-text = por ser um programa simples, nao teve muita margem pra erro
+ele criou um programa em C, porque normalmente é a linguagem que eu peço a ajuda pra ele, da media ponderada de 3 valores, mas eu não tinha especificado o numero de valores que eu queria por.
+por ser um programa simples, nao teve muita margem pra erro
 
-text = prompt: agora crie um html de um programa para calcular medias ponderadas, o numero de valores o ususario mesmo escolhe, faça uma interface bonita
+prompt: agora crie um html de um programa para calcular medias ponderadas, o numero de valores o ususario mesmo escolhe, faça uma interface bonita
 ### 1. 
-text = 
+A segunda resposta foi bem mais complexa
+### 2. 
+Sim, respeitou todos os comandos
+### 3.
+Consegui entender grande parte, mas não teria o conhecimento de corrigir um possivel erro
+### 4.
+Testando se o programa da certo
+ 
