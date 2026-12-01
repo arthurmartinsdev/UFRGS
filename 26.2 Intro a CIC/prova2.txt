@@ -1,0 +1,5 @@
+1. C é uma linguagem compilada, isso significa que ele precisa passa por um compilador manualmente ate chegar no codigo da maquina, e gerar um arquivo executavel
+2. Python é uma linguagem interpretada, ou seja, você normalmente não precisa compilar manualmente o código antes de executá-lo pelo interpretador
+3. tipagem estatica: uma variavel depois que é definida como um tipo, não pode ter seu tipo alterado
+3. delimitação em c -> {} | delimitação em python -> blocos
+4. 
