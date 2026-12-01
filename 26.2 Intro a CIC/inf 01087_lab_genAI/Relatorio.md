@@ -1,0 +1,48 @@
+# Relatorio aula gen ai
+## pt1
+text = ChatGPT, 01/12, versão gratuíta
+
+## pt2
+text = A primeira (sem muitas informações) apresentou uma resposta mais simples e didática, utilizando exemplos do cotidiano e de programação para facilitar a compreensão do conceito. Já a segunda (que foi especificada para estudantes de CIC) utiliza uma linguagem mais formal e técnica, aprofundando características e conceitos relacionados aos algoritmos, sendo mais adequada a o contexto acadêmico.
+
+## pt3
+text = prompt: crie um programa para calcular medias ponderadas
+codigo: #include <stdio.h>
+
+int main() {
+    float nota1, nota2, nota3;
+    float peso1, peso2, peso3;
+    float media;
+
+    printf("Digite a primeira nota: ");
+    scanf("%f", &nota1);
+
+    printf("Digite o peso da primeira nota: ");
+    scanf("%f", &peso1);
+
+    printf("Digite a segunda nota: ");
+    scanf("%f", &nota2);
+
+    printf("Digite o peso da segunda nota: ");
+    scanf("%f", &peso2);
+
+    printf("Digite a terceira nota: ");
+    scanf("%f", &nota3);
+
+    printf("Digite o peso da terceira nota: ");
+    scanf("%f", &peso3);
+
+    media = (nota1 * peso1 + nota2 * peso2 + nota3 * peso3) /
+            (peso1 + peso2 + peso3);
+
+    printf("Media ponderada: %.2f\n", media);
+
+    return 0;
+}
+
+text = ele criou um programa em C, porque normalmente é a linguagem que eu peço a ajuda pra ele, da media ponderada de 3 valores, mas eu não tinha especificado o numero de valores que eu queria por.
+text = por ser um programa simples, nao teve muita margem pra erro
+
+text = prompt: agora crie um html de um programa para calcular medias ponderadas, o numero de valores o ususario mesmo escolhe, faça uma interface bonita
+### 1. 
+text = 
