@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Média Ponderada</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 32px 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #172033;
+      background: radial-gradient(circle at top left, #dceafe 0, transparent 38%),
+                  linear-gradient(135deg, #f4f7fc, #edf1f8);
+    }
+    .card {
+      width: min(100%, 620px); background: #fff; border: 1px solid #e7ebf2;
+      border-radius: 22px; padding: 34px; box-shadow: 0 20px 60px rgba(31, 48, 82, .10);
+    }
+    .eyebrow { color: #5269d8; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 9px 0 8px; font-size: clamp(25px, 5vw, 34px); letter-spacing: -.04em; }
+    .intro { color: #687386; margin: 0 0 27px; line-height: 1.55; }
+    .count-label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 9px; }
+    .count-row { display: flex; gap: 10px; margin-bottom: 22px; }
+    input {
+      width: 100%; min-width: 0; border: 1px solid #dce2ec; border-radius: 11px;
+      padding: 12px 13px; font: inherit; color: #172033; background: #fbfcfe;
+      outline: none; transition: border .2s, box-shadow .2s;
+    }
+    input:focus { border-color: #6478e8; box-shadow: 0 0 0 3px rgba(100,120,232,.13); background: #fff; }
+    #quantidade { max-width: 130px; }
+    button {
+      border: 0; border-radius: 11px; padding: 12px 17px; font: inherit;
+      font-weight: 750; cursor: pointer; transition: transform .15s, filter .15s;
+    }
+    button:hover { filter: brightness(.97); transform: translateY(-1px); }
+    .primary { background: #5269d8; color: #fff; }
+    .secondary { background: #edf0ff; color: #4055bd; }
+    .rows { display: grid; gap: 10px; }
+    .row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+      padding: 14px; border: 1px solid #edf0f5; border-radius: 13px; background: #fcfdff;
+    }
+    .field label { display: block; color: #657084; font-size: 12px; font-weight: 700; margin: 0 0 7px 2px; }
+    .actions { display: flex; gap: 10px; margin-top: 20px; }
+    .actions button { flex: 1; }
+    .result {
+      display: none; margin-top: 22px; padding: 20px; border-radius: 15px;
+      background: #f0f3ff; border: 1px solid #dfe5ff;
+    }
+    .result.show { display: block; }
+    .result small { display: block; color: #5969b8; font-weight: 750; text-transform: uppercase; letter-spacing: .08em; }
+    .value { color: #3449b2; font-size: 38px; font-weight: 850; letter-spacing: -.04em; margin-top: 4px; }
+    .details { color: #657084; font-size: 13px; margin-top: 5px; }
+    .error { display: none; color: #b42318; background: #fff1f0; border-radius: 10px; padding: 11px 13px; margin-top: 14px; font-size: 13px; }
+    .error.show { display: block; }
+    .formula { margin-top: 23px; padding-top: 18px; border-top: 1px solid #edf0f5; color: #7a8495; font-size: 12px; text-align: center; }
+    @media (max-width: 480px) {
+      .card { padding: 24px 18px; }
+      .row { gap: 8px; padding: 11px; }
+      .actions { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="eyebrow">Ferramenta de estudos</div>
+    <h1>Calculadora de média ponderada</h1>
+    <p class="intro">Escolha quantos valores deseja calcular, informe cada nota e seu peso e obtenha o resultado automaticamente.</p>
+
+    <label class="count-label" for="quantidade">Quantidade de valores</label>
+    <div class="count-row">
+      <input id="quantidade" type="number" min="1" max="100" value="3" step="1">
+      <button class="secondary" id="gerar" type="button">Atualizar campos</button>
+    </div>
+
+    <div class="rows" id="campos"></div>
+
+    <div class="actions">
+      <button class="primary" id="calcular" type="button">Calcular média</button>
+      <button class="secondary" id="limpar" type="button">Limpar valores</button>
+    </div>
+
+    <div class="error" id="erro" role="alert"></div>
+    <section class="result" id="resultado" aria-live="polite">
+      <small>Média ponderada</small>
+      <div class="value" id="valorResultado">—</div>
+      <div class="details" id="detalhes"></div>
+    </section>
+
+    <div class="formula">Média ponderada = soma (valor × peso) ÷ soma dos pesos</div>
+  </main>
+
+  <script>
+    const quantidade = document.getElementById('quantidade');
+    const campos = document.getElementById('campos');
+    const resultado = document.getElementById('resultado');
+    const erro = document.getElementById('erro');
+
+    function gerarCampos() {
+      const n = Number(quantidade.value);
+      if (!Number.isInteger(n) || n < 1 || n > 100) {
+        mostrarErro('Informe uma quantidade inteira entre 1 e 100.');
+        return;
+      }
+      esconderResultado();
+      campos.innerHTML = '';
+      for (let i = 1; i <= n; i++) {
+        const linha = document.createElement('div');
+        linha.className = 'row';
+        linha.innerHTML = `
+          <div class="field">
+            <label for="valor${i}">Valor ${i}</label>
+            <input id="valor${i}" type="number" step="any" placeholder="Ex.: 8,5">
+          </div>
+          <div class="field">
+            <label for="peso${i}">Peso ${i}</label>
+            <input id="peso${i}" type="number" min="0" step="any" placeholder="Ex.: 2">
+          </div>`;
+        campos.appendChild(linha);
+      }
+      erro.classList.remove('show');
+    }
+
+    function mostrarErro(mensagem) {
+      erro.textContent = mensagem;
+      erro.classList.add('show');
+      resultado.classList.remove('show');
+    }
+
+    function esconderResultado() {
+      resultado.classList.remove('show');
+      erro.classList.remove('show');
+    }
+
+    function calcularMedia() {
+      const n = Number(quantidade.value);
+      if (!Number.isInteger(n) || n < 1 || n > 100 || campos.children.length !== n) {
+        mostrarErro('Atualize os campos antes de calcular.');
+        return;
+      }
+
+      let somaPonderada = 0;
+      let somaPesos = 0;
+
+      for (let i = 1; i <= n; i++) {
+        const valorCampo = document.getElementById(`valor${i}`).value;
+        const pesoCampo = document.getElementById(`peso${i}`).value;
+
+        if (valorCampo.trim() === '' || pesoCampo.trim() === '') {
+          mostrarErro(`Preencha o valor e o peso do item ${i}.`);
+          return;
+        }
+
+        const valor = Number(valorCampo);
+        const peso = Number(pesoCampo);
+
+        if (!Number.isFinite(valor) || !Number.isFinite(peso) || peso < 0) {
+          mostrarErro(`Verifique os dados do item ${i}. Os pesos não podem ser negativos.`);
+          return;
+        }
+
+        somaPonderada += valor * peso;
+        somaPesos += peso;
+      }
+
+      if (somaPesos === 0) {
+        mostrarErro('A soma dos pesos precisa ser maior que zero.');
+        return;
+      }
+
+      const media = somaPonderada / somaPesos;
+      document.getElementById('valorResultado').textContent =
+        media.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('detalhes').textContent =
+        `Soma ponderada: ${somaPonderada.toLocaleString('pt-BR')} · Soma dos pesos: ${somaPesos.toLocaleString('pt-BR')}`;
+      erro.classList.remove('show');
+      resultado.classList.add('show');
+    }
+
+    document.getElementById('gerar').addEventListener('click', gerarCampos);
+    document.getElementById('calcular').addEventListener('click', calcularMedia);
+    document.getElementById('limpar').addEventListener('click', () => {
+      campos.querySelectorAll('input').forEach(input => input.value = '');
+      esconderResultado();
+    });
+    gerarCampos();
+  </script>
+</body>
+</html>
